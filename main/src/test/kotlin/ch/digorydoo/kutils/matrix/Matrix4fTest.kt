@@ -12,15 +12,15 @@ internal class Matrix4fTest {
     fun shouldProperlyConstructMatrixFromLambda() {
         val m = Matrix4f { it.toFloat() * 2.1f }
         assertTrue(m.buffer.isReadOnly)
-        assertEquals(m.buffer.limit(), 16)
+        assertEquals(16, m.buffer.limit())
         assertEquals(
-            m.toString(),
             """
             | 0.00  8.40 16.80 25.20 |
             | 2.10 10.50 18.90 27.30 |
             | 4.20 12.60 21.00 29.40 |
             | 6.30 14.70 23.10 31.50 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -35,15 +35,15 @@ internal class Matrix4fTest {
             )
         )
         assertTrue(m.buffer.isReadOnly)
-        assertEquals(m.buffer.limit(), 16)
+        assertEquals(16, m.buffer.limit())
         assertEquals(
-            m.toString(),
             """
             | 1.10 4.20 8.50 2.50 |
             | 7.20 6.70 3.40 6.30 |
             | 5.40 4.70 3.90 2.00 |
             | 8.20 1.70 7.80 5.10 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         // The constructor is expected to throw if the size of the array is not 16
@@ -77,13 +77,13 @@ internal class Matrix4fTest {
         buf.mapInplace { i, _ -> i.toFloat() * 2.1f }
 
         assertEquals(
-            m.toString(),
             """
             | 0.00  8.40 16.80 25.20 |
             | 2.10 10.50 18.90 27.30 |
             | 4.20 12.60 21.00 29.40 |
             | 6.30 14.70 23.10 31.50 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         // Passing a read-write buffer to the c'tor is expected to fail
@@ -99,43 +99,43 @@ internal class Matrix4fTest {
         assertFalse(m1.writableBuffer.isReadOnly)
         assertTrue(m2.buffer.isReadOnly)
 
-        assertEquals(m1.buffer.limit(), 16)
-        assertEquals(m2.buffer.limit(), 16)
+        assertEquals(16, m1.buffer.limit())
+        assertEquals(16, m2.buffer.limit())
         m1.setIdentity() // resets m1
 
         assertEquals(
-            m1.toString(),
             """
             | 1.00 0.00 0.00 0.00 |
             | 0.00 1.00 0.00 0.00 |
             | 0.00 0.00 1.00 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m1.toString()
         )
         assertEquals(
-            m2.toString(),
             """
             | 0.00  8.40 16.80 25.20 |
             | 2.10 10.50 18.90 27.30 |
             | 4.20 12.60 21.00 29.40 |
             | 6.30 14.70 23.10 31.50 |
-            """.trimIndent()
+            """.trimIndent(),
+            m2.toString()
         )
     }
 
     @Test
     fun shouldHaveACorrectIdentity() {
         assertTrue(Matrix4f.identity.buffer.isReadOnly)
-        assertEquals(Matrix4f.identity.buffer.limit(), 16)
+        assertEquals(16, Matrix4f.identity.buffer.limit())
 
         assertEquals(
-            Matrix4f.identity.toString(),
             """
             | 1.00 0.00 0.00 0.00 |
             | 0.00 1.00 0.00 0.00 |
             | 0.00 0.00 1.00 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            Matrix4f.identity.toString()
         )
     }
 
@@ -151,31 +151,31 @@ internal class Matrix4fTest {
         assertFalse(m3.writableBuffer.isReadOnly)
 
         assertEquals(
-            m1.toString(),
             """
             | 1.00 0.00 0.00 0.42 |
             | 0.00 1.00 0.00 0.33 |
             | 0.00 0.00 1.00 0.12 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m1.toString()
         )
         assertEquals(
-            m2.toString(),
             """
             | 1.00 0.00 0.00 0.94 |
             | 0.00 1.00 0.00 0.25 |
             | 0.00 0.00 1.00 0.56 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m2.toString()
         )
         assertEquals(
-            m3.toString(),
             """
             | 1.00 0.00 0.00 1.36 |
             | 0.00 1.00 0.00 0.58 |
             | 0.00 0.00 1.00 0.68 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m3.toString()
         )
     }
 
@@ -191,31 +191,31 @@ internal class Matrix4fTest {
         assertFalse(m3.writableBuffer.isReadOnly)
 
         assertEquals(
-            m1.toString(),
             """
             | 0.42 0.00 0.00 0.00 |
             | 0.00 0.33 0.00 0.00 |
             | 0.00 0.00 0.12 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m1.toString()
         )
         assertEquals(
-            m2.toString(),
             """
             | 0.94 0.00 0.00 0.00 |
             | 0.00 0.25 0.00 0.00 |
             | 0.00 0.00 0.56 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m2.toString()
         )
         assertEquals(
-            m3.toString(),
             """
             | 0.39 0.00 0.00 0.00 |
             | 0.00 0.08 0.00 0.00 |
             | 0.00 0.00 0.07 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m3.toString()
         )
     }
 
@@ -229,13 +229,13 @@ internal class Matrix4fTest {
         buf.mapInplace { i, value -> value * 10.0f + i * 0.1f }
 
         assertEquals(
-            m.buffer.toList().joinToString(", ") { it.toFixed(1) },
-            "0.0, 2.1, 4.2, 6.3, 8.4, 10.5, 12.6, 14.7, 16.8, 18.9, 21.0, 23.1, 25.2, 27.3, 29.4, 31.5"
+            "0.0, 2.1, 4.2, 6.3, 8.4, 10.5, 12.6, 14.7, 16.8, 18.9, 21.0, 23.1, 25.2, 27.3, 29.4, 31.5",
+            m.buffer.toList().joinToString(", ") { it.toFixed(1) }
         )
 
         assertEquals(
-            buf.toList().joinToString(", ") { it.toFixed(1) },
-            "0.0, 21.1, 42.2, 63.3, 84.4, 105.5, 126.6, 147.7, 168.8, 189.9, 211.0, 232.1, 253.2, 274.3, 295.4, 316.5"
+            "0.0, 21.1, 42.2, 63.3, 84.4, 105.5, 126.6, 147.7, 168.8, 189.9, 211.0, 232.1, 253.2, 274.3, 295.4, 316.5",
+            buf.toList().joinToString(", ") { it.toFixed(1) }
         )
     }
 
@@ -248,9 +248,8 @@ internal class Matrix4fTest {
             list.add("i=$i, value=${value.toFixed(1)}")
         }
 
-        assertEquals(list.size, 16)
+        assertEquals(16, list.size)
         assertEquals(
-            list.joinToString("\n"),
             """
             i=0, value=0.0
             i=1, value=2.1
@@ -268,7 +267,8 @@ internal class Matrix4fTest {
             i=13, value=27.3
             i=14, value=29.4
             i=15, value=31.5
-            """.trimIndent()
+            """.trimIndent(),
+            list.joinToString("\n")
         )
     }
 

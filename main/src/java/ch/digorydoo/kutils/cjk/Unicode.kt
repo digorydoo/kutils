@@ -68,7 +68,12 @@ object Unicode {
             'ゃ', 'ゅ', 'ょ',
             'ゎ',
         )
-        val allCommon = normal + dakuten + handakuten + small
+        val allCommon = buildList {
+            addAll(normal)
+            addAll(dakuten)
+            addAll(handakuten)
+            addAll(small)
+        }
     }
 
     val HIRAGANA = Hiragana()
@@ -105,7 +110,12 @@ object Unicode {
             'ャ', 'ュ', 'ョ',
             'ヮ',
         )
-        val allCommon = normal + dakuten + handakuten + small
+        val allCommon = buildList {
+            addAll(normal)
+            addAll(dakuten)
+            addAll(handakuten)
+            addAll(small)
+        }
     }
 
     val KATAKANA = Katakana()

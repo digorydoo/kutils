@@ -14,16 +14,16 @@ internal class MutableMatrix4fTest {
 
         assertTrue(m.buffer.isReadOnly)
         assertFalse(m.writableBuffer.isReadOnly)
-        assertEquals(m.buffer.limit(), 16)
+        assertEquals(16, m.buffer.limit())
 
         assertEquals(
-            m.toString(),
             """
             | 1.00 0.00 0.00 0.00 |
             | 0.00 1.00 0.00 0.00 |
             | 0.00 0.00 1.00 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -46,17 +46,17 @@ internal class MutableMatrix4fTest {
 
         assertTrue(m.buffer.isReadOnly)
         assertFalse(m.writableBuffer.isReadOnly)
-        assertEquals(m.buffer.limit(), 16)
+        assertEquals(16, m.buffer.limit())
 
         // Indices are expected to increase column-first.
         assertEquals(
-            m.toString(),
             """
             | 0.00  8.40 16.80 25.20 |
             | 2.10 10.50 18.90 27.30 |
             | 4.20 12.60 21.00 29.40 |
             | 6.30 14.70 23.10 31.50 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -73,16 +73,16 @@ internal class MutableMatrix4fTest {
 
         assertTrue(m.buffer.isReadOnly)
         assertFalse(m.writableBuffer.isReadOnly)
-        assertEquals(m.buffer.limit(), 16)
+        assertEquals(16, m.buffer.limit())
 
         assertEquals(
-            m.toString(),
             """
             | 1.10 4.20 8.50 2.50 |
             | 7.20 6.70 3.40 6.30 |
             | 5.40 4.70 3.90 2.00 |
             | 8.20 1.70 7.80 5.10 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         // The constructor is expected to throw if the size of the array is not 16
@@ -103,13 +103,13 @@ internal class MutableMatrix4fTest {
         buf.mapInplace { i, _ -> i.toFloat() * 2.1f } // this will also change m's content
 
         assertEquals(
-            m.toString(),
             """
             | 0.00  8.40 16.80 25.20 |
             | 2.10 10.50 18.90 27.30 |
             | 4.20 12.60 21.00 29.40 |
             | 6.30 14.70 23.10 31.50 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         // Passing a read-only buffer to the c'tor is expected to fail
@@ -125,13 +125,13 @@ internal class MutableMatrix4fTest {
 
         m.setIdentity()
         assertEquals(
-            m.toString(),
             """
             | 1.00 0.00 0.00 0.00 |
             | 0.00 1.00 0.00 0.00 |
             | 0.00 0.00 1.00 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -144,28 +144,28 @@ internal class MutableMatrix4fTest {
         assertTrue(m2.buffer.isReadOnly)
         assertFalse(m1.writableBuffer.isReadOnly)
         assertFalse(m2.writableBuffer.isReadOnly)
-        assertEquals(m1.buffer.limit(), 16)
-        assertEquals(m2.buffer.limit(), 16)
+        assertEquals(16, m1.buffer.limit())
+        assertEquals(16, m2.buffer.limit())
 
         m1.setIdentity() // resets m1
 
         assertEquals(
-            m1.toString(),
             """
             | 1.00 0.00 0.00 0.00 |
             | 0.00 1.00 0.00 0.00 |
             | 0.00 0.00 1.00 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m1.toString()
         )
         assertEquals(
-            m2.toString(),
             """
             | 0.00  8.40 16.80 25.20 |
             | 2.10 10.50 18.90 27.30 |
             | 4.20 12.60 21.00 29.40 |
             | 6.30 14.70 23.10 31.50 |
-            """.trimIndent()
+            """.trimIndent(),
+            m2.toString()
         )
     }
 
@@ -174,35 +174,35 @@ internal class MutableMatrix4fTest {
         val m = MutableMatrix4f { it.toFloat() * 2.1f }
         m.setScaling(101.1f, -42.0f, 1.5f) // expected to overwrite non-scaling members
         assertEquals(
-            m.toString(),
             """
             | 101.10   0.00 0.00 0.00 |
             |   0.00 -42.00 0.00 0.00 |
             |   0.00   0.00 1.50 0.00 |
             |   0.00   0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         m.setScaling(-3.0, 12.0, 900.0) // here we test Doubles
         assertEquals(
-            m.toString(),
             """
             | -3.00  0.00   0.00 0.00 |
             |  0.00 12.00   0.00 0.00 |
             |  0.00  0.00 900.00 0.00 |
             |  0.00  0.00   0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         m.setScaling(Vector3f(5, 6, 7)) // here we test Vector3f
         assertEquals(
-            m.toString(),
             """
             | 5.00 0.00 0.00 0.00 |
             | 0.00 6.00 0.00 0.00 |
             | 0.00 0.00 7.00 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -211,35 +211,35 @@ internal class MutableMatrix4fTest {
         val m = MutableMatrix4f { it.toFloat() * 2.1f }
         m.setTranslation(101.2f, -42.2f, 1.2f) // expected to overwrite non-translation members
         assertEquals(
-            m.toString(),
             """
             | 1.00 0.00 0.00 101.20 |
             | 0.00 1.00 0.00 -42.20 |
             | 0.00 0.00 1.00   1.20 |
             | 0.00 0.00 0.00   1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         m.setTranslation(42.0, 7.0, -50.5) // here we test Doubles
         assertEquals(
-            m.toString(),
             """
             | 1.00 0.00 0.00  42.00 |
             | 0.00 1.00 0.00   7.00 |
             | 0.00 0.00 1.00 -50.50 |
             | 0.00 0.00 0.00   1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         m.setTranslation(Vector3f(9, 8, 7)) // here we test Vector3f
         assertEquals(
-            m.toString(),
             """
             | 1.00 0.00 0.00 9.00 |
             | 0.00 1.00 0.00 8.00 |
             | 0.00 0.00 1.00 7.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -248,24 +248,24 @@ internal class MutableMatrix4fTest {
         val m = MutableMatrix4f { it.toFloat() * 2.1f }
         m.setRotationX(0.42f) // expected to overwrite non-rotation members
         assertEquals(
-            m.toString(),
             """
             | 1.00  0.00 0.00 0.00 |
             | 0.00  0.91 0.41 0.00 |
             | 0.00 -0.41 0.91 0.00 |
             | 0.00  0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         m.setRotationX(0.77) // here we test Double
         assertEquals(
-            m.toString(),
             """
             | 1.00  0.00 0.00 0.00 |
             | 0.00  0.72 0.70 0.00 |
             | 0.00 -0.70 0.72 0.00 |
             | 0.00  0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -274,24 +274,24 @@ internal class MutableMatrix4fTest {
         val m = MutableMatrix4f { it.toFloat() * 2.1f }
         m.setRotationY(0.42f) // expected to overwrite non-rotation members
         assertEquals(
-            m.toString(),
             """
             | 0.91 0.00 -0.41 0.00 |
             | 0.00 1.00  0.00 0.00 |
             | 0.41 0.00  0.91 0.00 |
             | 0.00 0.00  0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         m.setRotationY(0.77) // here we test Double
         assertEquals(
-            m.toString(),
             """
             | 0.72 0.00 -0.70 0.00 |
             | 0.00 1.00  0.00 0.00 |
             | 0.70 0.00  0.72 0.00 |
             | 0.00 0.00  0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -300,24 +300,24 @@ internal class MutableMatrix4fTest {
         val m = MutableMatrix4f { it.toFloat() * 2.1f }
         m.setRotationZ(0.42f) // expected to overwrite non-rotation members
         assertEquals(
-            m.toString(),
             """
             | 0.91 -0.41 0.00 0.00 |
             | 0.41  0.91 0.00 0.00 |
             | 0.00  0.00 1.00 0.00 |
             | 0.00  0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
 
         m.setRotationZ(0.77) // here we test Double
         assertEquals(
-            m.toString(),
             """
             | 0.72 -0.70 0.00 0.00 |
             | 0.70  0.72 0.00 0.00 |
             | 0.00  0.00 1.00 0.00 |
             | 0.00  0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -327,31 +327,31 @@ internal class MutableMatrix4fTest {
         val m2 = MutableMatrix4f().apply { setTranslation(0.94f, 0.25f, 0.56f) }
         val m3 = m1 * m2
         assertEquals(
-            m1.toString(),
             """
             | 1.00 0.00 0.00 0.42 |
             | 0.00 1.00 0.00 0.33 |
             | 0.00 0.00 1.00 0.12 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m1.toString()
         )
         assertEquals(
-            m2.toString(),
             """
             | 1.00 0.00 0.00 0.94 |
             | 0.00 1.00 0.00 0.25 |
             | 0.00 0.00 1.00 0.56 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m2.toString()
         )
         assertEquals(
-            m3.toString(),
             """
             | 1.00 0.00 0.00 1.36 |
             | 0.00 1.00 0.00 0.58 |
             | 0.00 0.00 1.00 0.68 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m3.toString()
         )
     }
 
@@ -361,31 +361,31 @@ internal class MutableMatrix4fTest {
         val m2 = MutableMatrix4f().apply { setScaling(0.94f, 0.25f, 0.56f) }
         val m3 = m1.newMultiplied(m2)
         assertEquals(
-            m1.toString(),
             """
             | 0.42 0.00 0.00 0.00 |
             | 0.00 0.33 0.00 0.00 |
             | 0.00 0.00 0.12 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m1.toString()
         )
         assertEquals(
-            m2.toString(),
             """
             | 0.94 0.00 0.00 0.00 |
             | 0.00 0.25 0.00 0.00 |
             | 0.00 0.00 0.56 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m2.toString()
         )
         assertEquals(
-            m3.toString(),
             """
             | 0.39 0.00 0.00 0.00 |
             | 0.00 0.08 0.00 0.00 |
             | 0.00 0.00 0.07 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m3.toString()
         )
     }
 
@@ -395,22 +395,22 @@ internal class MutableMatrix4fTest {
         val m2 = MutableMatrix4f().apply { setScaling(0.94f, 0.25f, 0.56f) }
         m1 *= m2 // modifies m1, leaves m2 untouched
         assertEquals(
-            m1.toString(),
             """
             | 0.39 0.00 0.00 0.00 |
             | 0.00 0.08 0.00 0.00 |
             | 0.00 0.00 0.07 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m1.toString()
         )
         assertEquals(
-            m2.toString(),
             """
             | 0.94 0.00 0.00 0.00 |
             | 0.00 0.25 0.00 0.00 |
             | 0.00 0.00 0.56 0.00 |
             | 0.00 0.00 0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            m2.toString()
         )
     }
 
@@ -435,13 +435,13 @@ internal class MutableMatrix4fTest {
 
         // Verified this result with an online matrix calculator
         assertEquals(
-            m1.toString(),
             """
             | 102.33  65.24 45.02  72.51 |
             | 183.06 119.79 73.73 106.64 |
             | 124.11  81.71 40.53  66.79 |
             | 155.22  86.87 75.15 118.24 |
-            """.trimIndent()
+            """.trimIndent(),
+            m1.toString()
         )
     }
 
@@ -452,13 +452,13 @@ internal class MutableMatrix4fTest {
         m.setIdentity() // modifies m.buffer
 
         assertEquals(
-            m.buffer.toList().joinToString(", ") { it.toFixed(1) },
-            "1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0"
+            "1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0",
+            m.buffer.toList().joinToString(", ") { it.toFixed(1) }
         )
 
         assertEquals(
-            buf.toList().joinToString(", ") { it.toFixed(1) },
-            "0.0, 2.1, 4.2, 6.3, 8.4, 10.5, 12.6, 14.7, 16.8, 18.9, 21.0, 23.1, 25.2, 27.3, 29.4, 31.5"
+            "0.0, 2.1, 4.2, 6.3, 8.4, 10.5, 12.6, 14.7, 16.8, 18.9, 21.0, 23.1, 25.2, 27.3, 29.4, 31.5",
+            buf.toList().joinToString(", ") { it.toFixed(1) }
         )
     }
 
@@ -471,9 +471,8 @@ internal class MutableMatrix4fTest {
             list.add("i=$i, value=${value.toFixed(1)}")
         }
 
-        assertEquals(list.size, 16)
+        assertEquals(16, list.size)
         assertEquals(
-            list.joinToString("\n"),
             """
             i=0, value=0.0
             i=1, value=2.1
@@ -491,7 +490,8 @@ internal class MutableMatrix4fTest {
             i=13, value=27.3
             i=14, value=29.4
             i=15, value=31.5
-            """.trimIndent()
+            """.trimIndent(),
+            list.joinToString("\n")
         )
     }
 
@@ -502,13 +502,13 @@ internal class MutableMatrix4fTest {
             1000.0f * i + value
         }
         assertEquals(
-            m.toString(),
             """
             |    0.00 4008.40  8016.80 12025.20 |
             | 1002.10 5010.50  9018.90 13027.30 |
             | 2004.20 6012.60 10021.00 14029.40 |
             | 3006.30 7014.70 11023.10 15031.50 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 
@@ -525,13 +525,13 @@ internal class MutableMatrix4fTest {
         val result1 = m1.toString()
 
         assertEquals(
-            result1,
             """
             | 9.00  0.00  0.00 2.00 |
             | 0.00 11.00  0.00 3.00 |
             | 0.00  0.00 13.00 7.00 |
             | 0.00  0.00  0.00 1.00 |
-            """.trimIndent()
+            """.trimIndent(),
+            result1
         )
 
         // Then we check that setScaleTranslation yields the same result.
@@ -560,26 +560,26 @@ internal class MutableMatrix4fTest {
         )
         val m3 = MutableMatrix4f().apply { setLerped(m1, m2, 0.5f) }
         assertEquals(
-            m3.toString(),
             """
             | 5.15 4.70 5.45 3.65 |
             | 8.50 7.65 2.15 3.85 |
             | 4.85 3.30 3.25 3.55 |
             | 7.00 2.30 7.20 6.15 |
-            """.trimIndent()
+            """.trimIndent(),
+            m3.toString()
         )
 
         // Here we check that it's OK to set the first argument to the destination.
         val m4 = MutableMatrix4f(m1) // backup
         m1.setLerped(m1, m2, 0.5f)
         assertEquals(
-            m1.toString(),
             """
             | 5.15 4.70 5.45 3.65 |
             | 8.50 7.65 2.15 3.85 |
             | 4.85 3.30 3.25 3.55 |
             | 7.00 2.30 7.20 6.15 |
-            """.trimIndent()
+            """.trimIndent(),
+            m1.toString()
         )
 
         // Here we check that it's OK to set the second argument to the destination.
@@ -587,36 +587,36 @@ internal class MutableMatrix4fTest {
         m4.set(m2) // backup
         m2.setLerped(m1, m2, 0.5f)
         assertEquals(
-            m2.toString(),
             """
             | 5.15 4.70 5.45 3.65 |
             | 8.50 7.65 2.15 3.85 |
             | 4.85 3.30 3.25 3.55 |
             | 7.00 2.30 7.20 6.15 |
-            """.trimIndent()
+            """.trimIndent(),
+            m2.toString()
         )
 
         m2.set(m4) // restore
         m3.setLerped(m1, m2, 0.0f) // sets m3 to m1
         assertEquals(
-            m3.toString(),
             """
             | 1.10 4.20 8.50 2.50 |
             | 7.20 6.70 3.40 6.30 |
             | 5.40 4.70 3.90 2.00 |
             | 8.20 1.70 7.80 5.10 |
-            """.trimIndent()
+            """.trimIndent(),
+            m3.toString()
         )
 
         m3.setLerped(m1, m2, 1.0f) // sets m3 to m2
         assertEquals(
-            m3.toString(),
             """
             | 9.20 5.20 2.40 4.80 |
             | 9.80 8.60 0.90 1.40 |
             | 4.30 1.90 2.60 5.10 |
             | 5.80 2.90 6.60 7.20 |
-            """.trimIndent()
+            """.trimIndent(),
+            m3.toString()
         )
     }
 
@@ -645,13 +645,13 @@ internal class MutableMatrix4fTest {
         }
 
         assertEquals(
-            m3.toString(),
             """
             | 1109.20 4205.20 8502.40 2504.80 |
             | 7209.80 6708.60 3400.90 6301.40 |
             | 5404.30 4701.90 3902.60 2005.10 |
             | 8205.80 1702.90 7806.60 5107.20 |
-            """.trimIndent()
+            """.trimIndent(),
+            m3.toString()
         )
     }
 
@@ -667,23 +667,23 @@ internal class MutableMatrix4fTest {
         )
         m.transpose()
         assertEquals(
-            m.toString(),
             """
             | 1.10 7.20 5.40 8.20 |
             | 4.20 6.70 4.70 1.70 |
             | 8.50 3.40 3.90 7.80 |
             | 2.50 6.30 2.00 5.10 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
         m.transpose()
         assertEquals(
-            m.toString(),
             """
             | 1.10 4.20 8.50 2.50 |
             | 7.20 6.70 3.40 6.30 |
             | 5.40 4.70 3.90 2.00 |
             | 8.20 1.70 7.80 5.10 |
-            """.trimIndent()
+            """.trimIndent(),
+            m.toString()
         )
     }
 }

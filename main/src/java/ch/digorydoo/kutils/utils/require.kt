@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.utils
 
 fun <T> T?.requireNotNull(ctx: String): T & Any {

@@ -324,7 +324,7 @@ class MutableMatrix4f: Matrix4f {
         multiply(_buffer, _buffer, other.buffer)
     }
 
-    @Deprecated("Use *=")
+    @Deprecated("setMultiplied is deprecated", ReplaceWith("timesAssign"))
     fun setMultiplied(other: Matrix4f) {
         multiply(_buffer, _buffer, other.buffer)
     }

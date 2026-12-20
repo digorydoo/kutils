@@ -8,7 +8,7 @@ open class Vector4f(
     open val z: Float,
     open val w: Float,
 ) {
-    // constructor() with empty arguments intentionally not implemented -- use Vector4f.zero instead!
+    // constructor() with empty arguments intentionally not implemented -- use `Vector4f.zero` instead!
     constructor(vec: Vector4f): this(vec.x, vec.y, vec.z, vec.w)
 
     operator fun component1() = x

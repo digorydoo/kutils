@@ -7,15 +7,15 @@ internal class BoxiTest {
     @Test
     fun shouldProperlyConstructFromFloats() {
         val b = Boxi(1.1f, 2.2f, 3.3f, 4.4f, 5.5f, 6.6f)
-        assertEquals(b.x0, 1)
-        assertEquals(b.y0, 2)
-        assertEquals(b.z0, 3)
-        assertEquals(b.x1, 4)
-        assertEquals(b.y1, 5)
-        assertEquals(b.z1, 6)
-        assertEquals(b.xsize, 3)
-        assertEquals(b.ysize, 3)
-        assertEquals(b.zsize, 3)
+        assertEquals(1, b.x0)
+        assertEquals(2, b.y0)
+        assertEquals(3, b.z0)
+        assertEquals(4, b.x1)
+        assertEquals(5, b.y1)
+        assertEquals(6, b.z1)
+        assertEquals(3, b.xsize)
+        assertEquals(3, b.ysize)
+        assertEquals(3, b.zsize)
     }
 
     @Test
@@ -37,9 +37,9 @@ internal class BoxiTest {
     fun shouldProperlyComputeCentre() {
         val b = Boxi(7, 3, 8, 2, 5, 9)
         val c = b.centre()
-        assertEquals(c.x, 4.5f)
-        assertEquals(c.y, 4.0f)
-        assertEquals(c.z, 8.5f)
+        assertEquals(4.5f, c.x)
+        assertEquals(4.0f, c.y)
+        assertEquals(8.5f, c.z)
     }
 
     @Test
@@ -65,9 +65,9 @@ internal class BoxiTest {
     @Test
     fun shouldProperlyCheckContains() {
         val b = Boxi(3, 7, 2, 6, 9, 5)
-        assertEquals(b.xsize, 3)
-        assertEquals(b.ysize, 2)
-        assertEquals(b.zsize, 3)
+        assertEquals(3, b.xsize)
+        assertEquals(2, b.ysize)
+        assertEquals(3, b.zsize)
 
         assertTrue(b.contains(Vector3f(3.0f, 7.0f, 2.0f)))
 

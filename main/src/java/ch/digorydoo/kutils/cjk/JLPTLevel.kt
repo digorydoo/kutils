@@ -1,5 +1,3 @@
-@file:Suppress("unused", "MemberVisibilityCanBePrivate")
-
 package ch.digorydoo.kutils.cjk
 
 enum class JLPTLevel {

@@ -5,8 +5,13 @@ plugins {
 
 kotlin {
     jvmToolchain(libs.versions.targetJDK.get().toInt())
-}
 
+    compilerOptions {
+        // Use position-based destructuring for the parenthesized short form and report warnings when variable names
+        // used for data classes don't match their property names.
+        freeCompilerArgs.add("-Xname-based-destructuring=name-mismatch")
+    }
+}
 sourceSets {
     main {
         java {

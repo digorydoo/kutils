@@ -143,14 +143,15 @@ internal class CJKUtilsTest {
 
     @Test
     fun `shoud correctly convert to hiragana`() {
-        assertEquals("アァカハンヲヴッ".toHiragana(), "あぁかはんをゔっ")
-        assertEquals("オ1xお１何イ".toHiragana(), "お1xお１何い")
+        assertEquals("あぁかはんをゔっ", "アァカハンヲヴッ".toHiragana())
+        assertEquals("お1xお１何い", "オ1xお１何イ".toHiragana())
+        assertEquals("こんくりーと", "コンクリート".toHiragana())
     }
 
     @Test
     fun `should correctly convert to katakana`() {
-        assertEquals("あぁかはんをゔっ".toKatakana(), "アァカハンヲヴッ")
-        assertEquals("お1xオ１何い".toKatakana(), "オ1xオ１何イ")
+        assertEquals("アァカハンヲヴッ", "あぁかはんをゔっ".toKatakana())
+        assertEquals("オ1xオ１何イ", "お1xオ１何い".toKatakana())
     }
 
     @Test

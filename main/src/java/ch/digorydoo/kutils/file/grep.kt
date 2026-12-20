@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.file
 
 import ch.digorydoo.kutils.json.jsonDecode
@@ -57,38 +55,38 @@ fun grepJson(
 
         if (!trimmed.startsWith("\"")) {
             // This may happen on the first line if the needle was an opening brace.
-            warn("Ignoring match on non-key line", idx)
-        } else {
-            val colonAt = trimmed.indexOf(":")
-
-            if (colonAt < 0) {
-                // This should not happen.
-                warn("Missing colon", idx)
-            } else {
-                var value = trimmed.substring(colonAt + 1)
-
-                if (!checkIfValueMatches(value, idx)) {
-                    // This may happen if the needle was found in the key.
-                    warn("Line seems to match in its key.", idx)
-                } else {
-                    val key = jsonDecode(trimmed.slice(1 ..< colonAt - 1).trim())
-
-                    if (key == "_") {
-                        // This happens on the last line if the needle was an underscore.
-                        warn("Ignoring match on non-key line", idx)
-                    } else if (!value.endsWith(",")) {
-                        // This should not happen. The last line is expected to be the special underscore key.
-                        warn("Value line unexpectedly does not end in a comma", idx)
-                    } else {
-                        value = value.slice(0 ..< value.length - 1) // remove comma
-                        // We do not jsonDecode the value, because the caller may want to parse it.
-                        handleMatch(key, value, idx)
-                    }
-                }
-            }
+            return@grep warn("Ignoring match on non-key line", idx)
         }
 
-        true // continue
+        val colonAt = trimmed.indexOf(":")
+
+        if (colonAt < 0) {
+            // This should not happen.
+            return@grep warn("Missing colon", idx)
+        }
+
+        var value = trimmed.substring(colonAt + 1)
+
+        if (!checkIfValueMatches(value, idx)) {
+            // This may happen if the needle was found in the key.
+            return@grep warn("Line seems to match in its key.", idx)
+        }
+
+        val key = jsonDecode(trimmed.slice(1 ..< colonAt - 1).trim())
+
+        if (key == "_") {
+            // This happens on the last line if the needle was an underscore.
+            return@grep warn("Ignoring match on non-key line", idx)
+        }
+
+        if (!value.endsWith(",")) {
+            // This should not happen. The last line is expected to be the special underscore key.
+            return@grep warn("Value line unexpectedly does not end in a comma", idx)
+        }
+
+        value = value.slice(0 ..< value.length - 1) // remove comma
+        // We do not jsonDecode the value, because the caller may want to parse it.
+        return@grep handleMatch(key, value, idx)
     }
 }
 

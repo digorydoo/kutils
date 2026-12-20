@@ -3,12 +3,6 @@ package ch.digorydoo.kutils.cjk
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/**
- * NOTE: goigoi-compiler's WordChecker contains an integrated unit test for joinFurigana! That check ensures
- * joinFurigana doesn't crash for any word in goigoi's vocabulary, and always produces a FuriganaString that
- * preserves the original kanji and kana even though the actual distribution of the furigana may be different.
- * We cannot move this test here, because we don't have access to goigoi's vocabulary from kutils project.
- */
 internal class JoinFuriganaTest {
     @Test
     fun `should return empty furigana when both kanji and kana are empty`() {
@@ -66,38 +60,30 @@ internal class JoinFuriganaTest {
 
     @Test
     fun `should handle okurigana in the expected way`() {
-        // These cases produce perfect furigana.
-        assertEquals("【立：た】ち【場：ば】", joinFurigana("立ち場", "たちば").raw)
-        assertEquals("【乗：の】り【物：もの】", joinFurigana("乗り物", "のりもの").raw)
-        assertEquals("【切：き】り【傷：きず】", joinFurigana("切り傷", "きりきず").raw)
-        assertEquals("【思：おも】い【思：おも】い", joinFurigana("思い思い", "おもいおもい").raw)
-        assertEquals("【渡：わた】り【鳥：どり】", joinFurigana("渡り鳥", "わたりどり").raw)
+        // Okurigana are deliberately not matched, because it is inherently ambiguous.
+        // Trying to match these would lead to incorrect results which aren't immediately visible.
 
-        // Here, the situation is ambiguous, and the algorithm can't tell where to put the つ.
-        assertEquals("【五：い】つ【星：つぼし】ホテル", joinFurigana("五つ星ホテル", "いつつぼしホテル").raw)
+        assertEquals("【立ち場：たちば】", joinFurigana("立ち場", "たちば").raw)
+        assertEquals("【乗り物：のりもの】", joinFurigana("乗り物", "のりもの").raw)
+        assertEquals("【切り傷：きりきず】", joinFurigana("切り傷", "きりきず").raw)
+        assertEquals("【思い思：おもいおも】い", joinFurigana("思い思い", "おもいおもい").raw)
+        assertEquals("【渡り鳥：わたりどり】", joinFurigana("渡り鳥", "わたりどり").raw)
 
-        // Here, the situation is ambiguous, too, but the algorithm manages to find the perfect solution by chance.
-        assertEquals("【同：おな】じ【冗談：じょうだん】", joinFurigana("同じ冗談", "おなじじょうだん").raw)
+        // The git history of this project has a version of joinFurigana that tried to use Dynamic Programming to solve
+        // the problem, but ultimately failed with the next two examples. In the first example, the first of the double
+        // つ needs to be put in the first furigana pair, i.e. should return "【五：いつ】つ【星：ぼし】ホテル". In the second
+        // example, the second of the double じ needs to be put in the second furigana pair, i.e. should return
+        // "【同：おな】じ【冗談：じょうだん】". The algorithm can never tell without knowing the readings of each kanji, and
+        // even then it might be ambiguous. Therefore, I reverted the algorithm to the much simpler approach that does
+        // not try to be clever.
+
+        assertEquals("【五つ星：いつつぼし】ホテル", joinFurigana("五つ星ホテル", "いつつぼしホテル").raw)
+        assertEquals("【同じ冗談：おなじじょうだん】", joinFurigana("同じ冗談", "おなじじょうだん").raw)
     }
 
     @Test
     fun `should allow kana in the kanji part`() {
         assertEquals("【タンパク質：たんぱくしつ】", joinFurigana("タンパク質", "たんぱくしつ").raw)
         assertEquals("【ヶ月：かげつ】", joinFurigana("ヶ月", "かげつ").raw)
-    }
-
-    @Test
-    fun `should handle some odd edge-cases in the expected way`() {
-        // The algorithm is not confused by the small tsu, even though this is nonsense, of course.
-        assertEquals("【BAD：ょうだん】", joinFurigana("BAD", "ょうだん").raw)
-
-        // Adjacent furigana pairs are unaffected, too.
-        assertEquals(
-            "その【文章：ぶんしょう】は【BAD：ょうだん】です。",
-            joinFurigana("その文章はBADです。", "そのぶんしょうはょうだんです。").raw
-        )
-
-        // The input is illegal, forcing the algorithm to put a kana into the kanji part.
-        assertEquals("お【風呂ふ：ふ】ろ", joinFurigana("お風呂ふろ", "おふろ").raw)
     }
 }

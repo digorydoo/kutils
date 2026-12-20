@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.string
 
 fun trunc(s: String, maxLen: Int = 34, ellipsis: String = "...") =
@@ -53,10 +51,10 @@ fun snakeCase(s: String): String {
             else -> Case.UPPER
         }
 
-        result += when {
-            cur == Case.DELIM -> "-"
-            cur == Case.UPPER && (prev == Case.LOWER || prev == Case.OTHER) -> "-$lc"
-            cur == Case.LOWER && prev == Case.OTHER -> "-$lc"
+        result += when (cur) {
+            Case.DELIM -> "-"
+            Case.UPPER if (prev == Case.LOWER || prev == Case.OTHER) -> "-$lc"
+            Case.LOWER if prev == Case.OTHER -> "-$lc"
             else -> lc
         }
 

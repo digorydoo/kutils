@@ -8,7 +8,7 @@ open class Vector3f(
     open val y: Float,
     open val z: Float,
 ) {
-    // constructor() with empty arguments intentionally not implemented -- use Vector3f.zero instead!
+    // constructor() with empty arguments intentionally not implemented -- use `Vector3f.zero` instead!
     constructor(ix: Int, iy: Int, iz: Int): this(ix.toFloat(), iy.toFloat(), iz.toFloat())
     constructor(vec: Vector3f): this(vec.x, vec.y, vec.z)
 

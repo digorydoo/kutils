@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.box
 
 import ch.digorydoo.kutils.vector.MutableVector3f

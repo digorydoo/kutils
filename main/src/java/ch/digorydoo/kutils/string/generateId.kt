@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.string
 
 import kotlin.random.Random
@@ -7,7 +5,7 @@ import kotlin.random.Random
 /**
  * Characters that are generally useful for ids. Omitting characters that are easily confused visually.
  */
-val ID_CHARS = arrayOf(
+private val ID_CHARS = arrayOf(
     'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', /* l */ 'm', 'n', 'o', 'p', 'q', 'r', 's', 't',
     'u', 'v', 'w', 'x', 'y', 'z',
 
@@ -18,7 +16,7 @@ val ID_CHARS = arrayOf(
     /* 0, 1 */ '2', '3', '4', '5', '6', '7', '8', '9'
 )
 
-val ID_CHARS_WITHOUT_NUMBERS = ID_CHARS.slice(0 .. ID_CHARS.indexOf('Z'))
+private val ID_CHARS_WITHOUT_NUMBERS = ID_CHARS.slice(0 .. ID_CHARS.indexOf('Z'))
 
 /**
  * @return a String of the given length; the first character is guaranteed not to be a number

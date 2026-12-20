@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.string
 
 fun indentLines(s: String, indent: Int = 1, trim: Boolean = true): String {

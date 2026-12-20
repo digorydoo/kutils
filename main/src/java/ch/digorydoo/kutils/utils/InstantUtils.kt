@@ -5,7 +5,6 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.util.Locale
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 enum class LocalizedFormatStyle(
@@ -27,7 +26,6 @@ enum class LocalizedFormatStyle(
 /**
  * Formats the given Instant as a localized string.
  */
-@OptIn(ExperimentalTime::class) // necessary when compiling for Android
 fun Instant.formatLocalized(
     style: LocalizedFormatStyle,
     locale: Locale = Locale.getDefault(),

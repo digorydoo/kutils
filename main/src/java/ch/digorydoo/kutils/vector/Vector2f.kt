@@ -5,7 +5,7 @@ import kotlin.math.max
 import kotlin.math.sqrt
 
 open class Vector2f(open val x: Float, open val y: Float) {
-    // constructor() with empty arguments intentionally not implemented -- use Vector2f.zero instead!
+    // constructor() with empty arguments intentionally not implemented -- use `Vector2f.zero` instead!
     constructor(ix: Int, iy: Int): this(ix.toFloat(), iy.toFloat())
     constructor(vec: Vector2f): this(vec.x, vec.y)
 

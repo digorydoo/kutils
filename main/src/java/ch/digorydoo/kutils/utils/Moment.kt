@@ -10,7 +10,6 @@ import java.nio.file.attribute.FileTime
 import java.util.Locale
 import kotlin.time.Clock
 import kotlin.time.Duration
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
@@ -18,7 +17,6 @@ import kotlin.time.Instant
  * kept simple by design; if you need anything more sophisticated, use Kotlin Instant, DateTime or related classes
  * instead. Instances of Moment are immutable.
  */
-@OptIn(ExperimentalTime::class) // necessary when compiling for Android
 class Moment(
     val year: Int, // e.g. 2026
     val month: Int, // 1 .. 12

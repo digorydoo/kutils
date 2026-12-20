@@ -20,7 +20,7 @@ class FuriganaAligner {
         var s = removeSpaces(secondary)
 
         // Add a ZERO_WIDTH_SPACE after certain patterns to force an alignment
-        forcedAlignments.forEach { (kanji, kana) ->
+        forcedAlignments.forEach { [kanji, kana] ->
             var pi = 0
             var si = 0
 
@@ -148,10 +148,10 @@ class FuriganaAligner {
             c in CJK_COMPAT_IDEOGRAPHS ||
             c in WESTERN_DIGITS ||
             c in WIDE_DIGITS ||
-            (c >= 'a' && c <= 'z') ||
-            (c >= 'A' && c <= 'Z') ||
-            (c >= 'ａ' && c <= 'ｚ') ||
-            (c >= 'Ａ' && c <= 'Ｚ')
+            (c in 'a' .. 'z') ||
+            (c in 'A' .. 'Z') ||
+            (c in 'ａ' .. 'ｚ') ||
+            (c in 'Ａ' .. 'Ｚ')
 
     companion object {
         // When a sentence contains both the kanji and kana part of one of these pairs, a ZERO_WIDTH_SPACE will be

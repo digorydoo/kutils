@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.geometry
 
 import ch.digorydoo.kutils.vector.MutableVector2f

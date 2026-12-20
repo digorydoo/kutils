@@ -112,7 +112,7 @@ class KDataInputStream<M: KDataInputStream.FileMarker>(
 
     fun readFloatArray(dst: FloatArray) {
         val size = readInt32()
-        require(dst.size == size) { "FloatArray stored as size=$size, expected=$dst" }
+        require(dst.size == size) { "FloatArray stored as size=$size, expected=${dst.size}" }
 
         for (i in 0 ..< size) {
             dst[i] = input.readFloat()

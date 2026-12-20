@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.string
 
 fun lpad(s: String, toLen: Int = 4, padChar: Char = ' ') =

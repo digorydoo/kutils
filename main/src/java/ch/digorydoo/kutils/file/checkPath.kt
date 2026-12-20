@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.file
 
 import java.io.File
@@ -25,18 +23,18 @@ fun checkPath(
         val isSpecial = exists && !isFile && !isDirectory
 
         return when {
-            checkWritable && exists && !f.canWrite() -> return onFail("Cannot overwrite: $path")
-            checkWritable && !exists && f.parentFile?.canWrite() != true -> return onFail("Cannot write to path: $path")
+            checkWritable && exists && !f.canWrite() -> onFail("Cannot overwrite: $path")
+            checkWritable && !exists && f.parentFile?.canWrite() != true -> onFail("Cannot write to path: $path")
             isFile && allowFile -> f
             isDirectory && allowDir -> f
             isSpecial && allowSpecial -> f
             !exists && allowNonExisting -> f
             else -> when {
-                !allowNonExisting && !exists && allowFile -> return onFail("File does not exist: $path")
-                !allowNonExisting && !exists && allowDir -> return onFail("Directory does not exist: $path")
-                allowFile && isDirectory -> return onFail("Expected a file, but got a directory: $path")
-                allowDir && isFile -> return onFail("Expected a directory, but got a file: $path")
-                else -> return onFail("Path does not meet requirements: $path")
+                !allowNonExisting && !exists && allowFile -> onFail("File does not exist: $path")
+                !allowNonExisting && !exists && allowDir -> onFail("Directory does not exist: $path")
+                allowFile && isDirectory -> onFail("Expected a file, but got a directory: $path")
+                allowDir && isFile -> onFail("Expected a directory, but got a file: $path")
+                else -> onFail("Path does not meet requirements: $path")
             }
         }
     } catch (e: Throwable) {

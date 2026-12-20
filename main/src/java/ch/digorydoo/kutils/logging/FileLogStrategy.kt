@@ -7,9 +7,7 @@ import ch.digorydoo.kutils.utils.Moment
 import java.io.File
 import java.io.FileWriter
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class) // necessary when compiling for Android
 class FileLogStrategy(val file: File, var minSeverity: Severity = Severity.WARNING): LogStrategy {
     var enabled = true
 

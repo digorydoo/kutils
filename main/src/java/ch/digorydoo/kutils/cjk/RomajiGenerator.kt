@@ -24,7 +24,6 @@ class RomajiGenerator {
                 } else {
                     if (addSpaceNext) {
                         result += " "
-                        @Suppress("AssignedValueIsNeverRead") // suppress incorrect warning
                         addSpaceNext = false
                     }
 
@@ -105,6 +104,7 @@ class RomajiGenerator {
             .replace("nakamurasanha", "nakamura san wa ")
             .replace("kunha ", "kun wa ")
             .replace("toko rohe", "tokoro e")
+            .replace("furusatohe", "furusato e ")
             .replace("kyōtoheha", "kyōto e wa ")
             .replace("kunhanemu", "kun wa nemu")
             .replace("machiheno", "machi e no")
@@ -150,6 +150,7 @@ class RomajiGenerator {
             .replace("chatōkashi", "cha to o-kashi")
             .replace("seikōheno", "seikō e no")
             .replace("tougarashi", "tōgarashi")
+            .replace("iっ kiro", "ikkiro")
     }
 
     /**
@@ -158,6 +159,7 @@ class RomajiGenerator {
     private fun furiganaPartToRomaji(kanji: String, kana: String): String {
         return when ("$kanji：$kana") {
             "走：はし" -> " hashi" // to prevent misinterpretation "wa shirimasu" from "hashirimasu"
+            "母：はは" -> " haha "
             else -> kanaToRomaji(kana)
         }
     }

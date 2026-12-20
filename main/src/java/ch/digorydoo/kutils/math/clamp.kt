@@ -1,5 +1,3 @@
-@file:Suppress("unused")
-
 package ch.digorydoo.kutils.math
 
 // Kotlin has x.coerceIn(min, max), which will throw if min > max.

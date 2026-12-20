@@ -39,9 +39,11 @@ fun Char.isDigitOfAnyForm() =
     this in Unicode.WESTERN_DIGITS || this in Unicode.WIDE_DIGITS || this in Unicode.CHINESE_DIGITS
 
 fun Char.toHiragana() =
-    when (this in Unicode.KATAKANA.range) {
-        true -> (this.code - Unicode.KATAKANA.range.first.code + Unicode.HIRAGANA.range.first.code).toChar()
-        false -> this
+    when (this) {
+        'ー' -> 'ー'
+        in Unicode.KATAKANA.range -> (this.code - Unicode.KATAKANA.range.first.code +
+            Unicode.HIRAGANA.range.first.code).toChar()
+        else -> this
     }
 
 fun Char.toKatakana() =
